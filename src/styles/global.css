@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+@theme {
+    /* --color prefix will set a custom color.
+        You can then name it what you like and call it like a normal class
+        eg. 'bg-dark-grey'
+    */
+    --color-gold: #D4AF37;
+    --color-dark-green: #013220;
+}

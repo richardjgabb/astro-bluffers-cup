@@ -1,16 +1,28 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro'
+import HeadersRow from '../components/scoreboard/HeadersRow'
+import EditionsRow from '../components/scoreboard/EditionsRow'
+
+const editions = Object.values(
+  import.meta.glob('./editions/*.md', { eager: true })
+) as any[];
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout>
+	<img class="w-[40vw]" src="../../public/logo.png" />
+	<h1 class="text-2xl font-bold text-shadow-sm text-shadow-black">Bluffers Cup</h1>
+	<h3 class="text-md font-bold text-shadow-sm text-shadow-black">Est. 2024</h3>
+	<table class="w-full p-2 text-left border-collapse">
+		<HeadersRow columns={["Date", "Venue", "Champion"]}/>
+		<tbody>
+			{editions.map((edition) => (
+				<EditionsRow
+					href={`/editions/${edition.frontmatter.id}`}
+					date={edition.frontmatter.date}
+					venue={edition.frontmatter.venue}
+					champion={edition.frontmatter.results[1].name}
+				/>
+			))}
+		</tbody>
+	</table>
+</BaseLayout>

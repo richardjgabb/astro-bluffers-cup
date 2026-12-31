@@ -1,0 +1,18 @@
+---
+import '../styles/global.css'
+---
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<link rel="icon" type="image/svg+xml" href="/logo.png" />
+		<link rel="icon" href="/logo.png" />
+		<meta name="viewport" content="width=device-width" />
+		<meta name="generator" content={Astro.generator} />
+		<title>Bluffer's Cup</title>
+	</head>
+	<body class="bg-dark-green h-full p-1">
+        <section class="bg-green-900 pt-10 pb-2 px-4 border-4 border-gold text-gold rounded flex flex-col gap-2 text-center justify-center items-center font-serif">
+            <slot />
+        </section>
+	</body>
+</html>

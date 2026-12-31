@@ -1,0 +1,40 @@
+---
+import ResultsRow from '../../components/scoreboard/ResultsRow';
+import HeadersRow from '../../components/scoreboard/HeadersRow';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  // Adjust path if your editions folder is elsewhere (e.g. ../../editions/*.md)
+  const modules = Object.values(
+    import.meta.glob('../editions/*.md', { eager: true })
+  ) as any[];
+
+  return modules.map((mod) => ({
+    params: { edition: String(mod.frontmatter.id) },
+    props: { edition: mod },
+  }));
+}
+
+const { edition } = Astro.props;
+const { Content } = edition;
+---
+
+<BaseLayout>
+  <h1 class="text-2xl font-bold text-shadow-sm text-shadow-black">{edition.frontmatter.venue}</h1>
+	<h3 class="text-md font-bold text-shadow-sm text-shadow-black">{edition.frontmatter.date}</h3>
+	<table class="w-full p-2 text-left border-collapse">
+		<HeadersRow columns={["Name", "Points"]}/>
+		<tbody>
+      {Object.keys(edition.frontmatter.results).map(result =>
+        <ResultsRow position={result}
+                    name={edition.frontmatter.results[result].name}
+                    points={edition.frontmatter.results[result].points}
+        />
+      )}
+		</tbody>
+	</table>
+  <div class="text-left py-2">
+    <Content />
+  </div>
+  <a href={'/'} class="bg-dark-green px-4 py-1 border rounded cursor-pointer">Back</a>
+</BaseLayout>
