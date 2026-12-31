@@ -20,9 +20,10 @@ const { Content } = edition;
 ---
 
 <BaseLayout>
+  <img class="w-[40vw]" src="/logo.png" />
   <h1 class="text-2xl font-bold text-shadow-sm text-shadow-black">{edition.frontmatter.venue}</h1>
 	<h3 class="text-md font-bold text-shadow-sm text-shadow-black">{edition.frontmatter.date}</h3>
-	<table class="w-full p-2 text-left border-collapse">
+	<table class="p-2 text-left border-collapse">
 		<HeadersRow columns={["Name", "Points"]}/>
 		<tbody>
       {Object.keys(edition.frontmatter.results).map(result =>
