@@ -1,14 +1,13 @@
 ---
-# layout: ../../layouts/Edition.astro
 id: 2
 title: "The One That Slipped Away"
-date: '2026-09-01'
-venue: 'Mendip Golf Club'
+date: '19th Oct 2024'
+venue: 'Mendip'
 results: {
-    1: {name: 'Daniel Manlow', points: 10},
-    2: {name: 'Richard Gabb', points: 8},
-    3: {name: 'Sam Edwards', points: 6}
+    1: {name: 'Daniel Manlow', points: 12},
+    2: {name: 'Sam Edwards', points: 8},
+    3: {name: 'Richard Gabb', points: 10},
 }
 ---
 
-Additional write up to be completed by the champion here.
+Additional write up to be completed by the champion...
